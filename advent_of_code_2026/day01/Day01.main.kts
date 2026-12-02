@@ -8,7 +8,7 @@ import kotlin.math.absoluteValue
 val dir = __FILE__.parentFile.path
 val input = readInput(dir, args)
 
-fun part1(lines: List<String>): Any {
+fun toHeatMap(lines: List<String>): HashMap<Int, Int> {
     val intLines = lines.map { line -> line.toIntOrNull() }
     val map = HashMap<Int, Int>()
     intLines.filterNotNull().forEach { intLine ->
@@ -18,6 +18,12 @@ fun part1(lines: List<String>): Any {
             map[intLine] = 1
         }
     }
+
+    return map
+}
+
+fun part1(lines: List<String>): Int {
+    val map = toHeatMap(lines)
     val three = map.toList().sortedByDescending { (_, value) -> value.absoluteValue }.subList(0, 3)
     var value = 1
     println(three)
@@ -28,7 +34,14 @@ fun part1(lines: List<String>): Any {
 }
 
 fun part2(lines: List<String>): Any {
-    return 0
+    val map = toHeatMap(lines)
+    val threeSmallest = map.toList().sortedByDescending { (_, value) -> value.absoluteValue }.subList(map.size - 3, map.size)
+    var value = 1
+    println(threeSmallest)
+    threeSmallest.forEach {
+        value = value.times(it.first)
+    }
+    return value
 }
 
 timed("Part 1") { part1(input) }
